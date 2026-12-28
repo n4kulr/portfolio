@@ -128,7 +128,7 @@
       image: "images/fotos-demo.jpg", alt: "fotos lock screen",
       album: { title: "Whole Lotta Red", artist: "Playboi Carti", spine: "images/spines/whole-lotta-red.jpg" },
       desc: "A private photo and video gallery that installs like an app, hidden behind a passcode lock screen.",
-      why: "made for my mum. she's not that tech savvy, so instead of downloading every photo she can just open this and see all our family photos in one place.",
+      why: "made for my mum, so all our family photos are in one place and she can open them whenever she wants.",
       tags: ["JavaScript", "PWA", "Cloudflare Workers", "sharp"]
     },
     {
