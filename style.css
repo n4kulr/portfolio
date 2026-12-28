@@ -378,13 +378,13 @@ main.home {
   to { opacity: 1; transform: none; }
 }
 
-/* phone: one line per project down the left edge; holding them shows the name */
+/* one line per project down the left edge; holding or hovering shows the name */
 .lines {
-  display: none;
   position: fixed;
   z-index: 20;
   left: 0;
   width: 44px;
+  cursor: pointer;
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
@@ -395,7 +395,6 @@ main.home {
   visibility: hidden;
   transition: opacity 0.2s ease, visibility 0s linear 0.2s;
 }
-@media (max-width: 600px) { .lines { display: block; } }
 .lines-blur {
   position: fixed;
   z-index: 19;
@@ -446,6 +445,7 @@ main.home {
   .shelf.is-open .cd { width: 26px; }
   .cd-detail {
     flex: 1;
+    scroll-margin-top: 28px;
     min-width: 0;
     margin-top: 28px;
     opacity: 0;
