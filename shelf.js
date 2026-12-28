@@ -19,7 +19,7 @@
     {
       id: "truffle", name: "Truffle", link: "https://shufflify-rho.vercel.app",
       image: "images/truffle-demo.jpg", alt: "Truffle home page",
-      album: { title: "U", artist: "underscores", spine: "images/spines/u.jpg" },
+      album: { title: "The Life Of Pi'erre 5", artist: "Pi'erre Bourne", spine: "images/spines/life-of-pierre-5.jpg" },
       desc: "A true shuffle for Spotify playlists. Every order is equally likely, comes from a seed you can replay, and can reshuffle itself on a schedule.",
       built: [
         "Fisher-Yates shuffle driven by a seeded random generator",
@@ -39,7 +39,7 @@
     {
       id: "ipod-black-hole", name: "iPod nano + black hole",
       image: "images/ipod-demo.jpg", alt: "3D iPod nano showing its home screen",
-      album: { title: "OCTANE", artist: "Don Toliver", spine: "images/spines/octane.jpg" },
+      album: { title: "Luv Is Rage 2", artist: "Lil Uzi Vert", spine: "images/spines/luv-is-rage-2.jpg" },
       desc: "Two 3D scenes in the browser: a 6th generation iPod nano you can pull apart, and a black hole you can fall into.",
       built: [
         "The iPod is modelled entirely in code, to its real dimensions",
@@ -62,7 +62,7 @@
     {
       id: "compengsoc", name: "CompEngSoc", link: "https://compengsoc.vercel.app",
       image: "images/compengsoc-demo.jpg", alt: "CompEngSoc home page with a clickable 4-bit counter board",
-      album: { title: "PRIMA", artist: "ADÉLA", spine: "images/spines/prima.jpg" },
+      album: { title: "Graduation", artist: "Kanye West", spine: "images/spines/graduation.jpg" },
       desc: "The website for UNSW's Computer Engineering Society, with a working 4-bit counter board on the front page. A team project, still in progress.",
       tags: ["Next.js", "TypeScript", "React", "Three.js", "GSAP", "Sanity"]
     },
@@ -77,7 +77,7 @@
     {
       id: "sayvit", name: "Sayvit", link: "https://github.com/n4kulr/sayvit",
       image: "images/sayvit-demo.jpg", alt: "Sayvit home feed on an iPhone",
-      album: { title: "You Seem Pretty Sad for a Girl So in Love", artist: "Olivia Rodrigo", spine: "images/spines/you-seem-pretty-sad.jpg" },
+      album: { title: "DAMN.", artist: "Kendrick Lamar", spine: "images/spines/damn.jpg" },
       desc: "A native iOS inbox for everything you save online. Share a link, type a note or just talk, and it gets a title, a summary and a place to live.",
       built: [
         "A share extension that saves from any app, even while Sayvit is closed",
@@ -97,7 +97,7 @@
     {
       id: "screno", name: "Screno",
       image: "images/screno-demo.jpg", alt: "Screno home screen on an iPhone",
-      album: { title: "Petal", artist: "Ariana Grande", spine: "images/spines/petal.jpg" },
+      album: { title: "reputation", artist: "Taylor Swift", spine: "images/spines/reputation.jpg" },
       desc: "An iOS screen-time app that makes your phone boring by turning it black and white during focus sessions. Still in progress.",
       tags: ["Swift", "SwiftUI", "Screen Time API", "Shortcuts", "iOS"]
     },
@@ -112,14 +112,14 @@
     {
       id: "bloo", name: "bloo", link: "https://github.com/n4kulr/bloo",
       image: "images/bloo-demo.jpg", alt: "bloo download window on a Mac",
-      album: { title: "THIS MUSIC MAY CONTAIN HOPE.", artist: "RAYE", spine: "images/spines/this-music-may-contain-hope.jpg" },
+      album: { title: "BALLADS 1", artist: "Joji", spine: "images/spines/ballads-1.jpg" },
       desc: "A tiny native Mac app for yt-dlp. Paste a link, pick a quality, download.",
       tags: ["Python", "Cocoa", "yt-dlp", "macOS"]
     },
     {
       id: "cool-finds", name: "Cool finds", link: "https://cool-finds-flame.vercel.app",
       image: "images/cool-finds-demo.jpg", alt: "Cool finds category grid with dithered artwork",
-      album: { title: "Music, Fashion, Film", artist: "Charli xcx", spine: "images/spines/music-fashion-film.jpg" },
+      album: { title: "Lover", artist: "Taylor Swift", spine: "images/spines/lover.jpg" },
       desc: "My collection of good things from around the internet: art, UI, motion, type, games and code.",
       tags: ["JavaScript", "HTML", "CSS", "Python"]
     },
@@ -175,12 +175,6 @@
         "Team effort on the wiring, the mechanical design, and getting the pickup to actually grab"
       ],
       tags: ["Arduino", "C", "Sensors", "Servo Motors"]
-    },
-    {
-      id: "work", name: "AI Automation Engineer",
-      album: { title: "Detour", artist: "Kim Petras", spine: "images/spines/detour.jpg" },
-      desc: "My work at a company. The details are confidential.",
-      tags: []
     },
     {
       id: "about", name: "about me", about: true,
@@ -244,14 +238,12 @@
     info.appendChild(el("p", "cd-kicker", "track " + pad(i + 1) + (cd.course ? " · " + cd.course : "") + (cd.year ? " · " + cd.year : "")));
     info.appendChild(el("h3", "cd-title", cd.name));
 
-    if (cd.image) {
-      var shot = el("div", "cd-shot" + (cd.svg ? " is-svg" : "") + (cd.portrait ? " is-portrait" : ""));
-      var img = el("img");
-      img.src = cd.image;
-      img.alt = cd.alt;
-      shot.appendChild(img);
-      info.appendChild(shot);
-    }
+    var shot = el("div", "cd-shot" + (cd.svg ? " is-svg" : "") + (cd.portrait ? " is-portrait" : ""));
+    var img = el("img");
+    img.src = cd.image;
+    img.alt = cd.alt;
+    shot.appendChild(img);
+    info.appendChild(shot);
 
     info.appendChild(el("p", "cd-desc", cd.desc));
     if (cd.why) {
