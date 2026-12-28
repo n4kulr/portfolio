@@ -233,7 +233,8 @@ main.home {
   display: flex;
   justify-content: safe center;
   align-items: flex-end;
-  gap: 10px;
+  --gap: 10px;
+  gap: var(--gap);
   padding: 28px 4px 6px;
   overflow-x: auto;
   scrollbar-width: none;
@@ -242,6 +243,7 @@ main.home {
 
 /* one jewel case, seen from the spine */
 .cd {
+  position: relative;
   flex: 0 0 auto;
   width: 34px;
   padding: 0;
@@ -260,9 +262,18 @@ main.home {
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.28));
 }
 
+/* the click area reaches halfway to each neighbour, and down to where a lifted CD was sitting, so there are no dead spots */
+.cd::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--gap) / -2);
+}
+
 .cd:hover { transform: translateY(-8px); }
+.cd:hover::before { bottom: -8px; }
 
 .cd.is-selected { transform: translateY(-16px); }
+.cd.is-selected::before { bottom: -16px; }
 
 .cd.is-selected img { filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.32)); }
 
@@ -366,7 +377,7 @@ main.home {
   .shelf.is-ready .shelf-row { transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), gap 0.65s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .shelf.is-ready .cd { transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1.2), width 0.65s cubic-bezier(0.2, 0.8, 0.2, 1); }
   /* squeeze the rack so the project beside it has room */
-  .shelf.is-open .shelf-row { transform: none; gap: 3px; }
+  .shelf.is-open .shelf-row { transform: none; --gap: 3px; }
   .shelf.is-open .cd { width: 26px; }
   .cd-detail {
     flex: 1;
