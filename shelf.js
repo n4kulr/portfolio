@@ -11,7 +11,9 @@
 
   var CDS = [
     {
-      id: "guessify", name: "Guessify", link: "https://guessify.uk",
+      id: "guessify", name: "Guessify",
+      short: "Guess the song from a few seconds",
+      link: "https://guessify.uk",
       image: "images/guessify-demo.jpg", alt: "Guessify gameplay preview",
       album: { title: "Blonde", artist: "Frank Ocean", spine: "images/spines/blonde.jpg" },
       desc: "Hear a few seconds of a song, name it before the timer runs out. Play solo, in a party room, or online against other people.",
@@ -19,7 +21,9 @@
       tags: ["React", "Vite", "JavaScript", "PartyKit", "Cloudflare Workers", "Vercel"]
     },
     {
-      id: "truffle", name: "Truffle", link: "https://shufflify-rho.vercel.app",
+      id: "truffle", name: "Truffle",
+      short: "A true shuffle for Spotify playlists",
+      link: "https://shufflify-rho.vercel.app",
       image: "images/truffle-demo.jpg", alt: "Truffle home page",
       album: { title: "The Life Of Pi'erre 5", artist: "Pi'erre Bourne", spine: "images/spines/life-of-pierre-5.jpg" },
       desc: "A true shuffle for Spotify playlists, where every order is equally likely.",
@@ -31,7 +35,9 @@
       tags: ["Next.js", "TypeScript", "React", "Spotify API", "Turso", "Cloudflare Workers"]
     },
     {
-      id: "drawmethis", name: "drawmethis", link: "https://drawmethis.vercel.app/",
+      id: "drawmethis", name: "drawmethis",
+      short: "Draw something, send it to Discord",
+      link: "https://drawmethis.vercel.app/",
       image: "images/drawmethis-demo.jpg", alt: "drawmethis with a cat drawn on the canvas",
       album: { title: "Who Really Cares", artist: "TV Girl", spine: "images/spines/who-really-cares.jpg" },
       desc: "Sketch something in the browser, hit send, and it drops straight into a Discord channel.",
@@ -40,6 +46,7 @@
     },
     {
       id: "ipod-black-hole", name: "iPod nano + black hole",
+      short: "Two 3D scenes in the browser",
       image: "images/ipod-demo.jpg", alt: "3D iPod nano taken apart, with its parts floating in a row",
       album: { title: "Luv Is Rage 2", artist: "Lil Uzi Vert", spine: "images/spines/luv-is-rage-2.jpg" },
       desc: "Two 3D scenes in the browser: a 6th generation iPod nano you can pull apart, and a black hole you can fall into.",
@@ -54,7 +61,9 @@
       tags: ["JavaScript", "Three.js", "WebGL", "Vite"]
     },
     {
-      id: "outliner", name: "Outliner", link: "https://outliner-vert.vercel.app",
+      id: "outliner", name: "Outliner",
+      short: "UNSW course outlines on one calendar",
+      link: "https://outliner-vert.vercel.app",
       image: "images/outliner-demo.jpg", alt: "Outliner month calendar with the course outline drop panel",
       album: { title: "Gemini Rights", artist: "Steve Lacy", spine: "images/spines/gemini-rights.jpg" },
       desc: "Drop in your UNSW course outlines and every assessment lands on one calendar, with week numbers worked out and an export to Google, Apple or Outlook.",
@@ -62,14 +71,18 @@
       tags: ["Next.js", "TypeScript", "React", "Tailwind CSS", "PDF parsing", "iCal"]
     },
     {
-      id: "compengsoc", name: "CompEngSoc", link: "https://compengsoc.vercel.app",
+      id: "compengsoc", name: "CompEngSoc",
+      short: "UNSW's Computer Engineering Society site",
+      link: "https://compengsoc.vercel.app",
       image: "images/compengsoc-demo.jpg", alt: "CompEngSoc home page with a clickable 4-bit counter board",
       album: { title: "Graduation", artist: "Kanye West", spine: "images/spines/graduation.jpg" },
       desc: "The website for UNSW's Computer Engineering Society, with a working 4-bit counter board on the front page. A team project, still in progress.",
       tags: ["Next.js", "TypeScript", "React", "Three.js", "GSAP", "Sanity"]
     },
     {
-      id: "hitthatbeat", name: "hitthatbeat", link: "https://hitthatbeat.vercel.app",
+      id: "hitthatbeat", name: "hitthatbeat",
+      short: "Play any song as a rhythm game",
+      link: "https://hitthatbeat.vercel.app",
       image: "images/hitthatbeat-demo.jpg", alt: "hitthatbeat main menu",
       album: { title: "Speak Now", artist: "Taylor Swift", spine: "images/spines/speak-now.jpg" },
       desc: "Drop in any song and play it as a four-lane rhythm game, with charts from easy to expert built straight from the audio.",
@@ -77,7 +90,9 @@
       tags: ["TypeScript", "Vite", "Vercel"]
     },
     {
-      id: "sayvit", name: "Sayvit", link: "https://github.com/n4kulr/sayvit",
+      id: "sayvit", name: "Sayvit",
+      short: "An iOS inbox for links and notes",
+      link: "https://github.com/n4kulr/sayvit",
       image: "images/sayvit-demo.jpg", alt: "Sayvit home feed on an iPhone",
       album: { title: "DAMN.", artist: "Kendrick Lamar", spine: "images/spines/damn.jpg" },
       desc: "A native iOS inbox for saved links, notes and voice notes.",
@@ -89,7 +104,9 @@
       tags: ["Swift", "SwiftUI", "SwiftData", "Foundation Models", "iOS"]
     },
     {
-      id: "linkedout", name: "LinkedOut", link: "https://linkedout-iota.vercel.app/",
+      id: "linkedout", name: "LinkedOut",
+      short: "A social network for failures",
+      link: "https://linkedout-iota.vercel.app/",
       image: "images/linkedout-demo.jpg", alt: "LinkedOut feed of failure posts",
       album: { title: "Die Lit", artist: "Playboi Carti", spine: "images/spines/die-lit.jpg" },
       desc: "A social network for failures and rejections.",
@@ -98,13 +115,16 @@
     },
     {
       id: "screno", name: "Screno",
+      short: "Makes your phone boring while you focus",
       image: "images/screno-demo.jpg", alt: "Screno home screen on an iPhone",
       album: { title: "reputation", artist: "Taylor Swift", spine: "images/spines/reputation.jpg" },
       desc: "An iOS screen-time app that makes your phone boring by turning it black and white during focus sessions. Still in progress.",
       tags: ["Swift", "SwiftUI", "Screen Time API", "Shortcuts", "iOS"]
     },
     {
-      id: "fotos", name: "fotos", link: "https://manjumedia.vercel.app",
+      id: "fotos", name: "fotos",
+      short: "A private photo and video gallery",
+      link: "https://manjumedia.vercel.app",
       image: "images/fotos-demo.jpg", alt: "fotos lock screen",
       album: { title: "Whole Lotta Red", artist: "Playboi Carti", spine: "images/spines/whole-lotta-red.jpg" },
       desc: "A private photo and video gallery that installs like an app, hidden behind a passcode lock screen.",
@@ -112,21 +132,27 @@
       tags: ["JavaScript", "PWA", "Cloudflare Workers", "sharp"]
     },
     {
-      id: "bloo", name: "bloo", link: "https://github.com/n4kulr/bloo",
+      id: "bloo", name: "bloo",
+      short: "A tiny Mac app for yt-dlp",
+      link: "https://github.com/n4kulr/bloo",
       image: "images/bloo-demo.jpg", alt: "bloo download window on a Mac",
       album: { title: "BALLADS 1", artist: "Joji", spine: "images/spines/ballads-1.jpg" },
       desc: "A tiny native Mac app for yt-dlp. Paste a link, pick a quality, download.",
       tags: ["Python", "Cocoa", "yt-dlp", "macOS"]
     },
     {
-      id: "cool-finds", name: "Cool finds", link: "https://cool-finds-flame.vercel.app",
+      id: "cool-finds", name: "Cool finds",
+      short: "Good things from around the internet",
+      link: "https://cool-finds-flame.vercel.app",
       image: "images/cool-finds-demo.jpg", alt: "Cool finds category grid with dithered artwork",
       album: { title: "Lover", artist: "Taylor Swift", spine: "images/spines/lover.jpg" },
       desc: "My collection of good things from around the internet: art, UI, motion, type, games and code.",
       tags: ["JavaScript", "HTML", "CSS", "Python"]
     },
     {
-      id: "secure-gate", name: "Secure Gate", year: "2026", course: "DESN2000",
+      id: "secure-gate", name: "Secure Gate",
+      short: "Card and keypad access on an STM32",
+      year: "2026", course: "DESN2000",
       image: "images/secure-gate-dither.png", alt: "Dithered drawing of an access card beside a keypad reading OPEN",
       album: { title: "Goodbye & Good Riddance", artist: "Juice WRLD", spine: "images/spines/goodbye-good-riddance.jpg" },
       desc: "An access-control system on an STM32 Nucleo-F303RE. Scan a card or type a code on the keypad to open the gate, with an LCD, LEDs and a buzzer for feedback.",
@@ -139,7 +165,9 @@
       tags: ["C", "STM32", "ARM", "SPI", "I2C", "UART", "GPIO"]
     },
     {
-      id: "toohak", name: "Toohak", year: "2025", course: "COMP1531",
+      id: "toohak", name: "Toohak",
+      short: "A Kahoot-style quiz app",
+      year: "2025", course: "COMP1531",
       image: "images/toohak-dither.png", alt: "Dithered drawing of a quiz question with four answers",
       album: { title: "Certified Lover Boy", artist: "Drake", spine: "images/spines/certified-lover-boy.jpg" },
       desc: "A Kahoot-style quiz app. Build a quiz, host a session, and players join and answer.",
@@ -151,7 +179,9 @@
       tags: ["TypeScript", "JavaScript", "GitLab", "REST API", "Full Stack"]
     },
     {
-      id: "gitavadi", name: "Gitavadi", year: "2025",
+      id: "gitavadi", name: "Gitavadi",
+      short: "The Bhagavad Gita on iOS",
+      year: "2025",
       image: "images/gitavadi-dither.png", alt: "Dithered flowers and leaves",
       album: { title: "WRLD ON DRUGS", artist: "Future & Juice WRLD", spine: "images/spines/wrld-on-drugs.jpg" },
       desc: "A native iOS reader for all 18 chapters and 700 verses of the Bhagavad Gita.",
@@ -159,7 +189,9 @@
       tags: ["Swift", "SwiftUI", "iOS"]
     },
     {
-      id: "fire-rescue-robot", name: "Fire Rescue Robot", year: "2024", course: "DESN1000",
+      id: "fire-rescue-robot", name: "Fire Rescue Robot",
+      short: "An Arduino robot that picks up targets",
+      year: "2024", course: "DESN1000",
       image: "images/fire-rescue-dither.png", alt: "Dithered drawing of a wheeled robot picking up a ball with its arm",
       album: { title: "Eternal Atake", artist: "Lil Uzi Vert", spine: "images/spines/eternal-atake.jpg" },
       desc: "A first-year Arduino robot that finds a target with light sensors, drives up on servos and grabs it with an arm.",
@@ -170,7 +202,9 @@
       tags: ["Arduino", "C", "Sensors", "Servo Motors"]
     },
     {
-      id: "about", name: "about me", about: true,
+      id: "about", name: "about me",
+      short: "Computer Engineering at UNSW",
+      about: true,
       image: "images/portrait.gif", alt: "Pixel portrait of Nakul", portrait: true,
       album: { title: "Playboi Carti", artist: "Playboi Carti", spine: "images/spines/playboi-carti.jpg" },
       desc: "Computer Engineering student at UNSW. I build webapps, embedded things and Arduino projects.",
@@ -366,6 +400,7 @@
     box.setAttribute("aria-valuemin", 1);
     box.setAttribute("aria-valuemax", N);
     var items = CDS.map(function () { return box.appendChild(el("i")); });
+    var tipName = tip.appendChild(el("b")), tipShort = tip.appendChild(el("span"));
     box.appendChild(tip);
     var blur = shelf.appendChild(el("div", "lines-blur"));
     shelf.appendChild(box);
@@ -391,7 +426,10 @@
         line.style.transform = "translate(8px," + ((i + 0.5) * pitch - 1) + "px) scaleX(" + ((i === current ? 0.55 : 0.32) + 1.4 * near) + ")";
         line.style.opacity = i === current || (k > 0.5 && i === on) ? 1 : 0.35;
       });
-      if (tip.textContent !== CDS[on].name) tip.textContent = CDS[on].name;
+      if (tipName.textContent !== CDS[on].name) {
+        tipName.textContent = CDS[on].name;
+        tipShort.textContent = CDS[on].short;
+      }
       tip.style.transform = "translate(" + (64 + 10 * k) + "px," + ((f + 0.5) * pitch) + "px) translateY(-50%)";
       tip.style.opacity = k;
     }

@@ -417,7 +417,9 @@ main.home {
 .lines.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
 .lines > * { position: absolute; left: 0; top: 0; pointer-events: none; transform-origin: 0 0; }
 .lines i { width: 22px; height: 2px; background: var(--text); }
-.lines .cd-tip { padding: 6px 12px; font-size: 15px; transition: none; }
+.lines .cd-tip { width: max-content; max-width: calc(100vw - 90px); padding: 8px 12px; white-space: normal; transition: none; }
+.lines .cd-tip b { display: block; font-size: 15px; font-weight: 500; }
+.lines .cd-tip span { display: block; font: 13px/1.4 var(--font-sans); color: #bbb; }
 .lines:focus-visible i { outline: 1px solid var(--accent); }
 
 /* PC: rack in the middle until a CD is picked, then it slides left and the project opens beside it */
