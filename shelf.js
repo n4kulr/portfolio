@@ -40,7 +40,7 @@
     },
     {
       id: "ipod-black-hole", name: "iPod nano + black hole",
-      image: "images/ipod-demo.jpg", alt: "3D iPod nano showing its home screen",
+      image: "images/ipod-demo.jpg", alt: "3D iPod nano taken apart, with its parts floating in a row",
       album: { title: "Luv Is Rage 2", artist: "Lil Uzi Vert", spine: "images/spines/luv-is-rage-2.jpg" },
       desc: "Two 3D scenes in the browser: a 6th generation iPod nano you can pull apart, and a black hole you can fall into.",
       built: [
