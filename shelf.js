@@ -6,6 +6,9 @@
   var shelf = row.parentElement;
   // PC: the rack starts centred; picking a CD slides it left and opens the project beside it
   var wide = window.matchMedia("(min-width: 1060px)");
+  var phone = window.matchMedia("(max-width: 600px)");
+  var back = document.getElementById("shelf-back");
+  var pushed = false;
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   var CDS = [
@@ -367,6 +370,141 @@
   }
 
   var current = -1;
+
+  // ---------- phone lines ----------
+  var lines = (function () {
+    var N = CDS.length, T = 28, RATIO = 10;
+    var veil = el("div", "lines-veil"), box = el("div", "lines"), tip = el("div", "cd-tip");
+    box.tabIndex = 0;
+    box.setAttribute("role", "slider");
+    box.setAttribute("aria-label", "Switch project");
+    box.setAttribute("aria-orientation", "vertical");
+    box.setAttribute("aria-valuemin", 1);
+    box.setAttribute("aria-valuemax", N);
+    var items = CDS.map(function (cd) {
+      var line = el("i"), img = el("img");
+      img.src = cd.album.spine;
+      img.alt = "";
+      img.draggable = false;
+      box.appendChild(line);
+      box.appendChild(img);
+      return { line: line, img: img };
+    });
+    box.appendChild(tip);
+    shelf.appendChild(veil);
+    shelf.appendChild(box);
+
+    var pitch = 16, top = 0;
+    var held = false, finger = 0, k = 0, f = 0, raf = 0, last = 0, timer = 0;
+
+    function layout() {
+      pitch = Math.min(18, window.innerHeight * 0.6 / N);
+      top = (window.innerHeight - pitch * N) / 2;
+      box.style.top = top + "px";
+      box.style.height = pitch * N + "px";
+      var im = items[0].img;
+      if (im.naturalWidth) RATIO = im.naturalHeight / im.naturalWidth;
+      T = Math.min(30, (window.innerWidth - 76) / RATIO); // thickest a CD gets, so its whole length fits
+      items.forEach(function (o) { o.img.style.width = T + "px"; o.img.style.height = T * RATIO + "px"; });
+      draw();
+    }
+    function draw() {
+      // k: 0 = lines, 1 = CDs. f: which CD is under the thumb, as a fraction
+      var thick = [], c = [0];
+      for (var i = 0; i < N; i++) {
+        var d = i - f;
+        thick.push(9 + (T - 9) * Math.exp(-d * d / 1.3));
+        if (i) c.push(c[i - 1] + (thick[i - 1] + thick[i]) / 2 + 3 + 24 * Math.max(0, 1 - Math.abs(i - 1 - f)));
+      }
+      var lo = Math.floor(f), hi = Math.min(N - 1, lo + 1), mid = c[lo] + (c[hi] - c[lo]) * (f - lo);
+      // keep the big CD on the thumb, but never let the stack run off the screen
+      var at = finger - top;
+      at = Math.max(at, 70 - top + mid);
+      at = Math.min(at, window.innerHeight - 50 - top - (c[N - 1] - mid));
+      var on = Math.round(f);
+      items.forEach(function (o, i) {
+        var rest = (i + 0.5) * pitch, y = rest + (at + c[i] - mid - rest) * k;
+        var near = Math.exp(-(i - f) * (i - f) / 1.3), s = thick[i] / T;
+        var x = 14 + 34 * near * k;
+        var len = i === current ? 1 : 0.55;
+        o.line.style.transform = "translate(" + x + "px," + (y - 1) + "px) scaleX(" + (len + 2 * k) + ")";
+        o.line.style.opacity = (i === current ? 1 : 0.35) * Math.max(0, 1 - k * 2);
+        o.img.style.transform = "translate(" + x + "px," + (y + thick[i] / 2) + "px) rotate(-90deg) scale(" + s + "," + s * (0.2 + 0.8 * k) + ")";
+        o.img.style.opacity = Math.min(1, k * 2);
+        if (i === on) {
+          tip.style.transform = "translate(" + x + "px," + (y + thick[i] / 2 + 4) + "px)";
+          tip.style.opacity = Math.max(0, k * 2 - 1);
+          if (tip.textContent !== CDS[i].name) tip.textContent = CDS[i].name;
+        }
+      });
+      veil.style.opacity = 0.9 * k;
+    }
+    function frame(now) {
+      var dt = Math.min(50, now - last), e = still.matches ? 0 : Math.exp(-dt / 45);
+      last = now;
+      var tk = held ? 1 : 0, tf = held ? want() : Math.max(0, current);
+      k = tk + (k - tk) * e;
+      f = tf + (f - tf) * e;
+      if (Math.abs(k - tk) < 0.002 && Math.abs(f - tf) < 0.002) { k = tk; f = tf; raf = 0; }
+      else raf = requestAnimationFrame(frame);
+      draw();
+    }
+    function run() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    function want() { return Math.max(0, Math.min(N - 1, (finger - top) / pitch - 0.5)); }
+    function pick(now) {
+      var i = Math.round(want());
+      clearTimeout(timer);
+      if (i === current) return;
+      if (now) select(i, true);
+      else timer = setTimeout(function () { select(i, true); }, 70); // don't load every project on a fast swipe
+    }
+    box.addEventListener("pointerdown", function (e) {
+      if (!e.isPrimary) return;
+      e.preventDefault();
+      box.setPointerCapture(e.pointerId);
+      held = true;
+      finger = e.clientY;
+      if (k < 0.01) f = want();
+      pick(false);
+      run();
+    });
+    box.addEventListener("pointermove", function (e) {
+      if (!held || !e.isPrimary) return;
+      var was = Math.round(want());
+      finger = e.clientY;
+      if (Math.round(want()) !== was) {
+        if (navigator.vibrate) navigator.vibrate(4);
+        pick(false);
+      }
+      run();
+    });
+    function up(e) {
+      if (!held || !e.isPrimary) return;
+      held = false;
+      pick(true);
+      run();
+    }
+    box.addEventListener("pointerup", up);
+    box.addEventListener("pointercancel", up);
+    box.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    box.addEventListener("keydown", function (e) {
+      var j = current + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0);
+      if (j === current || j < 0 || j >= N) return;
+      e.preventDefault();
+      select(j, true);
+    });
+    window.addEventListener("resize", layout);
+    items[0].img.addEventListener("load", layout);
+    layout();
+    return {
+      sync: function () {
+        box.setAttribute("aria-valuenow", current + 1);
+        box.setAttribute("aria-valuetext", CDS[current].name);
+        run();
+        if (!held) draw();
+      }
+    };
+  })();
   function centre() {
     // the rack squeezes up while a CD is open, so measure it at its closed size (34px CDs, 10px gaps)
     var off = Math.max(0, (shelf.clientWidth - (CDS.length * 44 - 2)) / 2);
@@ -375,6 +513,8 @@
   function close() {
     current = -1;
     shelf.classList.remove("is-open");
+    back.hidden = true;
+    pushed = false;
     buttons.forEach(function (b, j) {
       b.classList.remove("is-selected");
       b.setAttribute("aria-selected", "false");
@@ -388,8 +528,11 @@
       if (fromUser && wide.matches) close(); // clicking the open CD again puts it back
       return;
     }
+    var opening = current < 0;
     current = i;
     shelf.classList.add("is-open");
+    back.hidden = false;
+    lines.sync();
     buttons.forEach(function (b, j) {
       var on = j === i;
       b.classList.toggle("is-selected", on);
@@ -400,7 +543,10 @@
     var r = buttons[i].getBoundingClientRect(), rr = row.getBoundingClientRect();
     if (r.left < rr.left || r.right > rr.right) row.scrollTo({ left: row.scrollLeft + (r.left + r.width / 2) - (rr.left + rr.width / 2), behavior: fromUser ? "smooth" : "auto" });
     if (fromUser) {
-      history.replaceState(null, "", "#" + CDS[i].id);
+      // phone: opening a CD is a step you can swipe back from
+      if (phone.matches && opening) { history.pushState(null, "", "#" + CDS[i].id); pushed = true; }
+      else history.replaceState(null, "", "#" + CDS[i].id);
+      if (phone.matches) { window.scrollTo(0, 0); return; }
       // phone: glide down to the project, unless its top is already on screen
       if (!wide.matches) {
         var top = detail.getBoundingClientRect().top;
@@ -413,7 +559,10 @@
   window.addEventListener("resize", centre);
   if (wide.addEventListener) wide.addEventListener("change", centre);
 
-  var start = wide.matches ? -1 : 0;
+  back.addEventListener("click", function () { if (pushed) history.back(); else close(); });
+  window.addEventListener("popstate", function () { if (phone.matches && current >= 0 && !location.hash) close(); });
+
+  var start = wide.matches || phone.matches ? -1 : 0;
   if (location.hash) {
     var k = CDS.findIndex(function (cd) { return "#" + cd.id === location.hash; });
     if (k >= 0) start = k;
