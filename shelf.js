@@ -428,8 +428,8 @@
     function draw() {
       var on = Math.round(f);
       items.forEach(function (line, i) {
-        var rest = i === current ? 13 : 8, len = rest + (Math.max(rest, length(Math.abs(i - f))) - rest) * k;
-        line.style.transform = "translate(8px," + ((i + 0.5) * pitch - 1) + "px) scaleX(" + len / 24 + ")";
+        var len = 8 + (length(Math.abs(i - f)) - 8) * k;
+        line.style.transform = "translate(6px," + ((i + 0.5) * pitch - 1) + "px) scaleX(" + len / 24 + ")";
         line.style.opacity = i === current || (k > 0.5 && i === on) ? 1 : 0.35;
       });
       if (tipName.textContent !== CDS[on].name) {

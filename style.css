@@ -737,8 +737,8 @@ body:has(main.home) { overflow-x: clip; }
   main { padding: 48px 24px; }
   .contrib { padding: 20px 16px 16px; }
   /* projects: one wider left edge for everything, leaving a clear gutter for the lines */
-  body:has(main.projects) nav, main.projects { padding-left: 40px; }
-  .shelf-row { margin: 0 -24px 0 -40px; padding: 22px 24px 6px 40px; justify-content: flex-start; }
+  body:has(main.projects) nav, main.projects { padding-left: 46px; }
+  .shelf-row { margin: 0 -24px 0 -46px; padding: 22px 24px 6px 46px; justify-content: flex-start; }
   .cd { width: 26px; }
   /* enough height that the rack can always scroll away */
   .shelf.is-open .cd-detail { min-height: 100vh; min-height: 100svh; scroll-margin-top: 28px; }
