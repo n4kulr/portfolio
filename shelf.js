@@ -127,7 +127,7 @@
     },
     {
       id: "secure-gate", name: "Secure Gate", year: "2026", course: "DESN2000",
-      image: "images/secure-gate-dither.png", alt: "Dithered drawing of an access card held up to a reader",
+      image: "images/secure-gate-dither.png", alt: "Dithered drawing of an access card beside a keypad reading OPEN",
       album: { title: "Goodbye & Good Riddance", artist: "Juice WRLD", spine: "images/spines/goodbye-good-riddance.jpg" },
       desc: "An access-control system on an STM32 Nucleo-F303RE. Scan a card or type a code on the keypad to open the gate, with an LCD, LEDs and a buzzer for feedback.",
       built: [
@@ -140,7 +140,7 @@
     },
     {
       id: "toohak", name: "Toohak", year: "2025", course: "COMP1531",
-      image: "images/toohak-dither.png", alt: "Dithered pyramid, diamond, sphere and cube",
+      image: "images/toohak-dither.png", alt: "Dithered drawing of a quiz question with four coloured answers",
       album: { title: "Certified Lover Boy", artist: "Drake", spine: "images/spines/certified-lover-boy.jpg" },
       desc: "A Kahoot-style quiz app. Build a quiz, host a session, and players join and answer.",
       why: "the group project for COMP1531, UNSW's Software Engineering Fundamentals course. it's a full-term team build, so it's as much about git workflows, code review, testing and sprints as the code.",
@@ -152,7 +152,7 @@
     },
     {
       id: "gitavadi", name: "Gitavadi", year: "2025",
-      image: "images/gitavadi-dither.png", alt: "Dithered lotus under a rising sun",
+      image: "images/gitavadi-dither.png", alt: "Dithered flowers and leaves",
       album: { title: "WRLD ON DRUGS", artist: "Future & Juice WRLD", spine: "images/spines/wrld-on-drugs.jpg" },
       desc: "A native iOS reader for all 18 chapters and 700 verses of the Bhagavad Gita.",
       why: "made for my mum again. she's religious and reads the Gita, so i built her a clean, simple way to read it on her phone. it was also my first proper go at Swift.",
