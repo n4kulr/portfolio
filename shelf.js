@@ -258,62 +258,46 @@
     row.addEventListener("pointerleave", hide);
   })();
 
-  // ---------- dither reveal ----------
-  // the screenshot arrives as coarse 1-bit dots, then finer ones, then the dots drop out in dither order
-  var BAYER = [0];
-  for (var n = 1; n < 8; n *= 2) {
-    var next = [];
-    for (var by = 0; by < n * 2; by++) for (var bx = 0; bx < n * 2; bx++) {
-      next.push(4 * BAYER[(by % n) * n + (bx % n)] + [0, 2, 3, 1][(by >= n ? 2 : 0) + (bx >= n ? 1 : 0)]);
-    }
-    BAYER = next;
-  }
-  function ditherIn(shot, img) {
+  // ---------- halftone reveal ----------
+  // the picture shows through rows of round dots that grow, corner to corner, until they join up
+  function halftoneIn(shot, img) {
     if (still.matches || !img.decode) return;
     shot.classList.add("is-hidden");
     img.decode().then(function () {
       if (!shot.isConnected) return;
-      var c = el("canvas"), g = c.getContext("2d", { willReadFrequently: true });
-      function dots(w) {
-        var h = Math.round(w * img.naturalHeight / img.naturalWidth);
-        c.width = w;
-        c.height = h;
-        g.drawImage(img, 0, 0, w, h);
-        var d = g.getImageData(0, 0, w, h), p = d.data, lum = [];
-        for (var i = 0; i < p.length; i += 4) lum.push(p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11);
-        // stretch the contrast so dark screenshots still read
-        var s = lum.slice().sort(function (a, b) { return a - b; });
-        var lo = s[Math.floor(s.length * 0.02)], hi = Math.max(lo + 1, s[Math.floor(s.length * 0.98)]);
-        lum.forEach(function (l, k) {
-          var on = (l - lo) / (hi - lo) > (BAYER[((k / w | 0) % 8) * 8 + (k % w) % 8] + 0.5) / 64;
-          p[k * 4] = p[k * 4 + 1] = p[k * 4 + 2] = on ? 245 : 17;
-          p[k * 4 + 3] = 255;
-        });
-        g.putImageData(d, 0, 0);
-        return d;
+      var c = el("canvas"), g = c.getContext("2d");
+      var w = shot.clientWidth, h = shot.clientHeight, q = Math.min(2, window.devicePixelRatio || 1);
+      var gap = 9, ms = 800, t0 = 0;
+      c.width = w * q;
+      c.height = h * q;
+      g.scale(q, q);
+      function draw(t) {
+        var grow = (t < 0.5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2) * 1.6;
+        g.globalCompositeOperation = "source-over";
+        g.fillStyle = "#fff";
+        g.fillRect(0, 0, w, h);
+        g.globalCompositeOperation = "destination-out";
+        g.beginPath();
+        for (var j = 0, y = 0; y < h + gap; y += gap / 2, j++) {
+          for (var x = j % 2 ? gap / 2 : 0; x < w + gap; x += gap) {
+            var r = Math.min(1, Math.max(0, grow - (x / w + y / h) * 0.3)) * gap * 0.56;
+            if (r > 0.2) { g.moveTo(x + r, y); g.arc(x, y, r, 0, 7); }
+          }
+        }
+        g.fill();
       }
-      var d = dots(80), step = 0, t0 = performance.now();
+      draw(0);
       shot.appendChild(c);
       shot.classList.remove("is-hidden");
       requestAnimationFrame(function tick(now) {
         if (!shot.isConnected) return;
-        var t = now - t0;
-        if (t > 200 && step === 0) { d = dots(160); step = 1; }
-        if (t > 400) {
-          var cut = (t - 400) / 400 * 64;
-          if (cut >= 64) { c.remove(); return; }
-          for (var k = 0, w = c.width; k < d.data.length / 4; k++) {
-            if (BAYER[((k / w | 0) % 8) * 8 + (k % w) % 8] < cut) d.data[k * 4 + 3] = 0;
-          }
-          g.putImageData(d, 0, 0);
-        }
+        t0 = t0 || now;
+        var t = (now - t0) / ms;
+        if (t >= 1) { c.remove(); return; }
+        draw(t);
         requestAnimationFrame(tick);
       });
-    }).catch(function () {
-      shot.classList.remove("is-hidden");
-      var c = shot.querySelector("canvas");
-      if (c) c.remove();
-    });
+    }).catch(function () { shot.classList.remove("is-hidden"); });
   }
 
   // ---------- detail ----------
@@ -331,7 +315,7 @@
     img.alt = cd.alt;
     shot.appendChild(img);
     info.appendChild(shot);
-    if (!cd.portrait) ditherIn(shot, img);
+    if (!cd.portrait) halftoneIn(shot, img);
 
     info.appendChild(el("p", "cd-desc", cd.desc));
     if (cd.why) {

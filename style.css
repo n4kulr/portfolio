@@ -328,7 +328,7 @@ main.home {
 
 .cd-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cd-shot.is-hidden img { visibility: hidden; }
-.cd-shot canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.cd-shot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cd-shot.is-portrait { aspect-ratio: auto; max-width: 220px; background: #fff; }
 .cd-shot.is-portrait img { height: auto; image-rendering: pixelated; }
 
