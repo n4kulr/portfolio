@@ -383,6 +383,7 @@
     box.setAttribute("aria-valuemax", N);
     var items = CDS.map(function () { return box.appendChild(el("i")); });
     box.appendChild(tip);
+    var blur = shelf.appendChild(el("div", "lines-blur"));
     shelf.appendChild(box);
 
     var pitch = 16, top = 0, held = false, finger = 0;
@@ -428,6 +429,7 @@
       e.preventDefault();
       box.setPointerCapture(e.pointerId);
       held = true;
+      blur.classList.add("is-on");
       finger = e.clientY;
       if (k < 0.01) f = want();
       run();
@@ -443,6 +445,7 @@
       return function (e) {
         if (!held || !e.isPrimary) return;
         held = false;
+        blur.classList.remove("is-on");
         if (open) select(Math.round(want()), true, true);
         run();
       };
