@@ -140,7 +140,7 @@
     },
     {
       id: "toohak", name: "Toohak", year: "2025", course: "COMP1531",
-      image: "images/toohak-dither.png", alt: "Dithered drawing of a quiz question with four coloured answers",
+      image: "images/toohak-dither.png", alt: "Dithered drawing of a quiz question with four answers",
       album: { title: "Certified Lover Boy", artist: "Drake", spine: "images/spines/certified-lover-boy.jpg" },
       desc: "A Kahoot-style quiz app. Build a quiz, host a session, and players join and answer.",
       why: "the group project for COMP1531, UNSW's Software Engineering Fundamentals course. it's a full-term team build, so it's as much about git workflows, code review, testing and sprints as the code.",
