@@ -1,5 +1,12 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+@font-face {
+  font-family: "Paper Mono";
+  src: url("fonts/paper-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
 :root {
   --bg: #ffffff;
   --text: #111111;
@@ -11,6 +18,7 @@
   --thumb-bg: #f0f0f0;
   --font: 'Georgia', serif;
   --font-sans: system-ui, -apple-system, sans-serif;
+  --font-mono: "Paper Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html { font-size: 16px; color-scheme: light; }
@@ -202,12 +210,6 @@ main.home {
   margin-bottom: 40px;
 }
 
-.projects-sub {
-  font-size: 16px;
-  color: var(--text-dim);
-  margin-top: -28px;
-  margin-bottom: 40px;
-}
 
 .project-tags {
   display: flex;
@@ -277,6 +279,22 @@ main.home {
 
 .cd.is-selected img { filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.32)); }
 
+/* one label that slides along under the rack, naming the project behind the hovered CD */
+.cd-tip {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding: 3px 8px;
+  background: var(--text);
+  color: var(--bg);
+  font: 12px/1.5 var(--font-mono);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.cd-tip.is-on { opacity: 1; }
+
 .cd:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .cd-detail {
@@ -286,7 +304,7 @@ main.home {
 .cd-kicker {
   font-size: 12px;
   color: var(--text-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   margin-bottom: 6px;
 }
 
@@ -300,6 +318,7 @@ main.home {
 }
 
 .cd-shot {
+  position: relative;
   aspect-ratio: 16 / 10;
   border: 1px solid var(--border);
   background: var(--thumb-bg);
@@ -308,7 +327,8 @@ main.home {
 }
 
 .cd-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.cd-shot.is-svg img { object-fit: contain; padding: 18px; }
+.cd-shot.is-hidden img { visibility: hidden; }
+.cd-shot canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
 .cd-shot.is-portrait { aspect-ratio: auto; max-width: 220px; background: #fff; }
 .cd-shot.is-portrait img { height: auto; image-rendering: pixelated; }
 

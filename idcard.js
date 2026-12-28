@@ -44,7 +44,7 @@ const FAINT = "#9a9a9a";
 const PHOTO_BG = "#ffffff";
 const SERIF = "Georgia, 'Times New Roman', serif";
 const SANS = "system-ui, -apple-system, 'Segoe UI', sans-serif";
-const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+const MONO = "'Paper Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 
 function field(g, x, y, label, value, size = 40, font = SANS) {
   g.fillStyle = DIM;
@@ -240,6 +240,8 @@ async function start() {
   const [gltf, frames] = await Promise.all([
     new GLTFLoader().loadAsync("models/idcard.glb"),
     gifFrames(portrait.currentSrc || portrait.src),
+    // canvas text doesn't wait for web fonts, so fetch it first (or carry on with the fallback)
+    Promise.race([document.fonts.load("600 26px 'Paper Mono'"), new Promise((r) => setTimeout(r, 3000))]).catch(() => {}),
   ]);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });

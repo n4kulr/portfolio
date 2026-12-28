@@ -6,11 +6,12 @@
   var shelf = row.parentElement;
   // PC: the rack starts centred; picking a CD slides it left and opens the project beside it
   var wide = window.matchMedia("(min-width: 1060px)");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   var CDS = [
     {
       id: "guessify", name: "Guessify", link: "https://guessify.uk",
-      image: "images/guessify-demo.png", alt: "Guessify gameplay preview",
+      image: "images/guessify-demo.jpg", alt: "Guessify gameplay preview",
       album: { title: "Blonde", artist: "Frank Ocean", spine: "images/spines/blonde.jpg" },
       desc: "Hear a few seconds of a song, name it before the timer runs out. Play solo, in a party room, or online against other people.",
       why: "i used to play guess-the-song games all the time as a kid, so this is my take on one. it's still my favourite kind of game.",
@@ -20,9 +21,9 @@
       id: "truffle", name: "Truffle", link: "https://shufflify-rho.vercel.app",
       image: "images/truffle-demo.jpg", alt: "Truffle home page",
       album: { title: "The Life Of Pi'erre 5", artist: "Pi'erre Bourne", spine: "images/spines/life-of-pierre-5.jpg" },
-      desc: "A true shuffle for Spotify playlists. Every order is equally likely, comes from a seed you can replay, and can reshuffle itself on a schedule.",
+      desc: "A true shuffle for Spotify playlists, where every order is equally likely.",
       built: [
-        "Fisher-Yates shuffle driven by a seeded random generator",
+        "Fisher-Yates shuffle from a seed you can replay",
         "Writes to a private copy, so the original playlist never changes",
         "Automatic reshuffles, from every hour to every 60 days"
       ],
@@ -30,7 +31,7 @@
     },
     {
       id: "drawmethis", name: "drawmethis", link: "https://drawmethis.vercel.app/",
-      image: "images/drawmethis-demo.jpg", alt: "drawmethis drawing page",
+      image: "images/drawmethis-demo.jpg", alt: "drawmethis with a cat drawn on the canvas",
       album: { title: "Who Really Cares", artist: "TV Girl", spine: "images/spines/who-really-cares.jpg" },
       desc: "Sketch something in the browser, hit send, and it drops straight into a Discord channel.",
       why: "made so me and my friends could mess around sending each other drawings. no accounts, no app, just draw and send.",
@@ -68,7 +69,7 @@
     },
     {
       id: "hitthatbeat", name: "hitthatbeat", link: "https://hitthatbeat.vercel.app",
-      image: "images/hitthatbeat-demo.jpg", alt: "hitthatbeat home screen with the four note lanes",
+      image: "images/hitthatbeat-demo.jpg", alt: "hitthatbeat main menu",
       album: { title: "Speak Now", artist: "Taylor Swift", spine: "images/spines/speak-now.jpg" },
       desc: "Drop in any song and play it as a four-lane rhythm game, with charts from easy to expert built straight from the audio.",
       why: "made for my sister. she loves rhythm games like RoBeats on Roblox, so now any song she likes can be one.",
@@ -78,7 +79,7 @@
       id: "sayvit", name: "Sayvit", link: "https://github.com/n4kulr/sayvit",
       image: "images/sayvit-demo.jpg", alt: "Sayvit home feed on an iPhone",
       album: { title: "DAMN.", artist: "Kendrick Lamar", spine: "images/spines/damn.jpg" },
-      desc: "A native iOS inbox for everything you save online. Share a link, type a note or just talk, and it gets a title, a summary and a place to live.",
+      desc: "A native iOS inbox for saved links, notes and voice notes.",
       built: [
         "A share extension that saves from any app, even while Sayvit is closed",
         "Sorting and summaries with Apple's on-device models",
@@ -90,8 +91,8 @@
       id: "linkedout", name: "LinkedOut", link: "https://linkedout-iota.vercel.app/",
       image: "images/linkedout-demo.jpg", alt: "LinkedOut feed of failure posts",
       album: { title: "Die Lit", artist: "Playboi Carti", spine: "images/spines/die-lit.jpg" },
-      desc: "The opposite of LinkedIn — a social network for failures and rejections. Winner, UNSW Terrible Ideas Hackathon 2025.",
-      why: "built with a team at UNSW's Terrible Ideas Hackathon, where the brief is to make a bad idea as well as you can. we flipped linkedin upside down and it won.",
+      desc: "A social network for failures and rejections.",
+      why: "built with a team at UNSW's 2025 Terrible Ideas Hackathon, where the brief is to make a bad idea as well as you can. we flipped linkedin upside down and it won.",
       tags: ["Node.js", "Express", "PostgreSQL", "JavaScript", "Vercel"]
     },
     {
@@ -103,7 +104,7 @@
     },
     {
       id: "fotos", name: "fotos", link: "https://manjumedia.vercel.app",
-      image: "images/fotos-demo.jpg", alt: "fotos album grid",
+      image: "images/fotos-demo.jpg", alt: "fotos lock screen",
       album: { title: "Whole Lotta Red", artist: "Playboi Carti", spine: "images/spines/whole-lotta-red.jpg" },
       desc: "A private photo and video gallery that installs like an app, hidden behind a passcode lock screen.",
       why: "made for my mum. she's not that tech savvy, so instead of downloading every photo she can just open this and see all our family photos in one place.",
@@ -125,53 +126,44 @@
     },
     {
       id: "secure-gate", name: "Secure Gate", year: "2026", course: "DESN2000",
-      image: "images/nucleo.svg", alt: "STM32 Nucleo board illustration", svg: true,
+      image: "images/secure-gate-dither.png", alt: "Dithered drawing of an access card held up to a reader",
       album: { title: "Goodbye & Good Riddance", artist: "Juice WRLD", spine: "images/spines/goodbye-good-riddance.jpg" },
-      desc: "An access-control system on an STM32 Nucleo-F303RE — scan a card or type a code to open the gate, with an LCD, keypad, LEDs and a buzzer handling the feedback.",
-      why: "it's a gate. scan a card or punch in a code and it decides whether you're getting in.",
+      desc: "An access-control system on an STM32 Nucleo-F303RE. Scan a card or type a code on the keypad to open the gate, with an LCD, LEDs and a buzzer for feedback.",
       built: [
         "Written mostly in C on the F303RE's 72 MHz Cortex-M4, with about 10% hand-written in ARM assembly",
         "My part of the build: the PN532 RFID/NFC reader, a shift-register LED bank, the buzzer and the switches",
-        "Got the card reader working by forking an existing PN532 driver and reading up on it enough to adapt it",
-        "Keypad and LCD for entering codes and showing status, wired up over GPIO, interrupts, timers, UART, SPI and I2C"
+        "Forked and adapted an existing PN532 driver for the card reader",
+        "Keypad and LCD wired up over GPIO, interrupts, timers, UART, SPI and I2C"
       ],
       tags: ["C", "STM32", "ARM", "SPI", "I2C", "UART", "GPIO"]
     },
     {
       id: "toohak", name: "Toohak", year: "2025", course: "COMP1531",
-      image: "images/itsquiz.svg", alt: "Quiz app illustration", svg: true,
+      image: "images/toohak-dither.png", alt: "Dithered pyramid, diamond, sphere and cube",
       album: { title: "Certified Lover Boy", artist: "Drake", spine: "images/spines/certified-lover-boy.jpg" },
-      desc: "A full-stack quiz app in the shape of Kahoot — build a quiz, host a session, players join and answer.",
-      why: "the group project for COMP1531, UNSW's Software Engineering Fundamentals course. the whole term goes into building Toohak, a Kahoot-style quiz app, as a team, so it's as much about git workflows, code review, testing and working in sprints as it is about the code.",
+      desc: "A Kahoot-style quiz app. Build a quiz, host a session, and players join and answer.",
+      why: "the group project for COMP1531, UNSW's Software Engineering Fundamentals course. it's a full-term team build, so it's as much about git workflows, code review, testing and sprints as the code.",
       built: [
-        "Built as a team in TypeScript and JavaScript, tracked on GitLab",
-        "A REST API for creating quizzes, hosting sessions and scoring answers",
-        "Login and persistent storage so quizzes and results stick around",
-        "Worked in iterations with code review and tests, the way COMP1531 runs"
+        "REST API for quizzes, sessions and scoring",
+        "Login and persistent storage for quizzes and results"
       ],
       tags: ["TypeScript", "JavaScript", "GitLab", "REST API", "Full Stack"]
     },
     {
       id: "gitavadi", name: "Gitavadi", year: "2025",
-      image: "images/gitavadi.svg", alt: "Gitavadi illustration", svg: true,
+      image: "images/gitavadi-dither.png", alt: "Dithered lotus under a rising sun",
       album: { title: "WRLD ON DRUGS", artist: "Future & Juice WRLD", spine: "images/spines/wrld-on-drugs.jpg" },
-      desc: "A native iOS reader for the Bhagavad Gita — move through all 18 chapters and 700 verses.",
+      desc: "A native iOS reader for all 18 chapters and 700 verses of the Bhagavad Gita.",
       why: "made for my mum again. she's religious and reads the Gita, so i built her a clean, simple way to read it on her phone. it was also my first proper go at Swift.",
-      built: [
-        "Swift and SwiftUI — my first native mobile app",
-        "A clean reader for all 18 chapters and 700 verses, chapter by chapter",
-        "Built the interface using SwiftUI's declarative UI framework"
-      ],
       tags: ["Swift", "SwiftUI", "iOS"]
     },
     {
       id: "fire-rescue-robot", name: "Fire Rescue Robot", year: "2024", course: "DESN1000",
-      image: "images/fire-rescue.svg", alt: "Robot illustration", svg: true,
+      image: "images/fire-rescue-dither.png", alt: "Dithered drawing of a wheeled robot picking up a ball with its arm",
       album: { title: "Eternal Atake", artist: "Lil Uzi Vert", spine: "images/spines/eternal-atake.jpg" },
-      desc: "A first-year Arduino robot that homes in on a target with light sensors and picks it up with a servo arm.",
+      desc: "A first-year Arduino robot that finds a target with light sensors, drives up on servos and grabs it with an arm.",
       built: [
-        "Arduino and C, one of my first hardware builds",
-        "Light sensors to find the target, servos to drive and to work the arm",
+        "One of my first hardware builds",
         "Team effort on the wiring, the mechanical design, and getting the pickup to actually grab"
       ],
       tags: ["Arduino", "C", "Sensors", "Servo Motors"]
@@ -180,11 +172,9 @@
       id: "about", name: "about me", about: true,
       image: "images/portrait.gif", alt: "Pixel portrait of Nakul", portrait: true,
       album: { title: "Playboi Carti", artist: "Playboi Carti", spine: "images/spines/playboi-carti.jpg" },
-      desc: "Computer Engineering student at UNSW. I build webapps, embedded things and Arduino projects, and I like making the web feel a bit more physical.",
+      desc: "Computer Engineering student at UNSW. I build webapps, embedded things and Arduino projects.",
       built: [
-        "Languages: Python, C, Swift, JavaScript, TypeScript, Lua, Assembly",
-        "Into: webapps / embedded / arduino",
-        "Currently: making this portfolio more interesting than it needs to be"
+        "Languages: Python, C, Swift, JavaScript, TypeScript, Lua, Assembly"
       ],
       links: [
         ["github", "https://github.com/n4kulr"],
@@ -229,6 +219,102 @@
     return b;
   });
 
+  // ---------- hover label ----------
+  // only where the rack isn't a scroller; elsewhere the browser's own title tooltip does the job
+  if (window.matchMedia("(hover: hover)").matches) (function () {
+    var tip = el("div", "cd-tip");
+    tip.setAttribute("aria-hidden", "true");
+    row.appendChild(tip);
+    var over = null, x = 0, last = 0, raf = 0;
+    function frame(now) {
+      // follow the CD every frame, since the rack itself moves when one is opened
+      var to = over.offsetLeft + over.offsetWidth / 2 - tip.offsetWidth / 2;
+      var min = 8 - row.getBoundingClientRect().left;
+      to = Math.max(min, to);
+      x = last && !still.matches ? to + (x - to) * Math.exp(-(now - last) / 55) : to;
+      last = now;
+      tip.style.transform = "translateX(" + x.toFixed(2) + "px)";
+      raf = requestAnimationFrame(frame);
+    }
+    function hide() {
+      if (over) over.title = CDS[buttons.indexOf(over)].name;
+      over = null;
+      last = 0;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      tip.classList.remove("is-on");
+    }
+    row.addEventListener("pointerover", function (e) {
+      var b = e.target.closest(".cd");
+      if (!b || b === over || e.pointerType === "touch" || !wide.matches) return;
+      if (over) over.title = CDS[buttons.indexOf(over)].name;
+      over = b;
+      b.removeAttribute("title");
+      tip.textContent = CDS[buttons.indexOf(b)].name;
+      tip.classList.add("is-on");
+      if (!raf) raf = requestAnimationFrame(frame);
+    });
+    row.addEventListener("pointerleave", hide);
+  })();
+
+  // ---------- dither reveal ----------
+  // the screenshot arrives as coarse 1-bit dots, then finer ones, then the dots drop out in dither order
+  var BAYER = [0];
+  for (var n = 1; n < 8; n *= 2) {
+    var next = [];
+    for (var by = 0; by < n * 2; by++) for (var bx = 0; bx < n * 2; bx++) {
+      next.push(4 * BAYER[(by % n) * n + (bx % n)] + [0, 2, 3, 1][(by >= n ? 2 : 0) + (bx >= n ? 1 : 0)]);
+    }
+    BAYER = next;
+  }
+  function ditherIn(shot, img) {
+    if (still.matches || !img.decode) return;
+    shot.classList.add("is-hidden");
+    img.decode().then(function () {
+      if (!shot.isConnected) return;
+      var c = el("canvas"), g = c.getContext("2d", { willReadFrequently: true });
+      function dots(w) {
+        var h = Math.round(w * img.naturalHeight / img.naturalWidth);
+        c.width = w;
+        c.height = h;
+        g.drawImage(img, 0, 0, w, h);
+        var d = g.getImageData(0, 0, w, h), p = d.data, lum = [];
+        for (var i = 0; i < p.length; i += 4) lum.push(p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11);
+        // stretch the contrast so dark screenshots still read
+        var s = lum.slice().sort(function (a, b) { return a - b; });
+        var lo = s[Math.floor(s.length * 0.02)], hi = Math.max(lo + 1, s[Math.floor(s.length * 0.98)]);
+        lum.forEach(function (l, k) {
+          var on = (l - lo) / (hi - lo) > (BAYER[((k / w | 0) % 8) * 8 + (k % w) % 8] + 0.5) / 64;
+          p[k * 4] = p[k * 4 + 1] = p[k * 4 + 2] = on ? 245 : 17;
+          p[k * 4 + 3] = 255;
+        });
+        g.putImageData(d, 0, 0);
+        return d;
+      }
+      var d = dots(80), step = 0, t0 = performance.now();
+      shot.appendChild(c);
+      shot.classList.remove("is-hidden");
+      requestAnimationFrame(function tick(now) {
+        if (!shot.isConnected) return;
+        var t = now - t0;
+        if (t > 200 && step === 0) { d = dots(160); step = 1; }
+        if (t > 400) {
+          var cut = (t - 400) / 400 * 64;
+          if (cut >= 64) { c.remove(); return; }
+          for (var k = 0, w = c.width; k < d.data.length / 4; k++) {
+            if (BAYER[((k / w | 0) % 8) * 8 + (k % w) % 8] < cut) d.data[k * 4 + 3] = 0;
+          }
+          g.putImageData(d, 0, 0);
+        }
+        requestAnimationFrame(tick);
+      });
+    }).catch(function () {
+      shot.classList.remove("is-hidden");
+      var c = shot.querySelector("canvas");
+      if (c) c.remove();
+    });
+  }
+
   // ---------- detail ----------
   function render(cd, i) {
     detail.textContent = "";
@@ -238,12 +324,13 @@
     info.appendChild(el("p", "cd-kicker", "track " + pad(i + 1) + (cd.course ? " · " + cd.course : "") + (cd.year ? " · " + cd.year : "")));
     info.appendChild(el("h3", "cd-title", cd.name));
 
-    var shot = el("div", "cd-shot" + (cd.svg ? " is-svg" : "") + (cd.portrait ? " is-portrait" : ""));
+    var shot = el("div", "cd-shot" + (cd.portrait ? " is-portrait" : ""));
     var img = el("img");
     img.src = cd.image;
     img.alt = cd.alt;
     shot.appendChild(img);
     info.appendChild(shot);
+    if (!cd.portrait) ditherIn(shot, img);
 
     info.appendChild(el("p", "cd-desc", cd.desc));
     if (cd.why) {
