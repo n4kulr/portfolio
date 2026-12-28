@@ -5,7 +5,7 @@
   if (!row || !detail) return;
   var shelf = row.parentElement;
   // PC: the rack starts centred; picking a CD slides it left and opens the project beside it
-  var wide = window.matchMedia("(min-width: 861px)");
+  var wide = window.matchMedia("(min-width: 1060px)");
 
   var CDS = [
     {
@@ -17,6 +17,18 @@
       tags: ["React", "Vite", "JavaScript", "PartyKit", "Cloudflare Workers", "Vercel"]
     },
     {
+      id: "truffle", name: "Truffle", link: "https://shufflify-rho.vercel.app",
+      image: "images/truffle-demo.jpg", alt: "Truffle home page",
+      album: { title: "U", artist: "underscores", spine: "images/spines/u.jpg" },
+      desc: "A true shuffle for Spotify playlists. Every order is equally likely, comes from a seed you can replay, and can reshuffle itself on a schedule.",
+      built: [
+        "Fisher-Yates shuffle driven by a seeded random generator",
+        "Writes to a private copy, so the original playlist never changes",
+        "Automatic reshuffles, from every hour to every 60 days"
+      ],
+      tags: ["Next.js", "TypeScript", "React", "Spotify API", "Turso", "Cloudflare Workers"]
+    },
+    {
       id: "drawmethis", name: "drawmethis", link: "https://drawmethis.vercel.app/",
       image: "images/drawmethis-demo.jpg", alt: "drawmethis drawing page",
       album: { title: "Who Really Cares", artist: "TV Girl", spine: "images/spines/who-really-cares.jpg" },
@@ -25,12 +37,34 @@
       tags: ["React", "Vite", "GSAP", "Framer Motion", "Discord"]
     },
     {
+      id: "ipod-black-hole", name: "iPod nano + black hole",
+      image: "images/ipod-demo.jpg", alt: "3D iPod nano showing its home screen",
+      album: { title: "OCTANE", artist: "Don Toliver", spine: "images/spines/octane.jpg" },
+      desc: "Two 3D scenes in the browser: a 6th generation iPod nano you can pull apart, and a black hole you can fall into.",
+      built: [
+        "The iPod is modelled entirely in code, to its real dimensions",
+        "The black hole bends light through curved spacetime for every pixel"
+      ],
+      links: [
+        ["ipod nano →", "https://ipod-black-hole.vercel.app/ipod/"],
+        ["black hole →", "https://ipod-black-hole.vercel.app/black-hole/"]
+      ],
+      tags: ["JavaScript", "Three.js", "WebGL", "Vite"]
+    },
+    {
       id: "outliner", name: "Outliner", link: "https://outliner-vert.vercel.app",
       image: "images/outliner-demo.jpg", alt: "Outliner month calendar with the course outline drop panel",
       album: { title: "Gemini Rights", artist: "Steve Lacy", spine: "images/spines/gemini-rights.jpg" },
       desc: "Drop in your UNSW course outlines and every assessment lands on one calendar, with week numbers worked out and an export to Google, Apple or Outlook.",
-      why: "started as practice for AI automation, then turned out to be useful for real once i started my internship at Agent Genius.",
+      why: "started as practice for AI automation, then turned out to be useful for real once i started my internship.",
       tags: ["Next.js", "TypeScript", "React", "Tailwind CSS", "PDF parsing", "iCal"]
+    },
+    {
+      id: "compengsoc", name: "CompEngSoc", link: "https://compengsoc.vercel.app",
+      image: "images/compengsoc-demo.jpg", alt: "CompEngSoc home page with a clickable 4-bit counter board",
+      album: { title: "PRIMA", artist: "ADÉLA", spine: "images/spines/prima.jpg" },
+      desc: "The website for UNSW's Computer Engineering Society, with a working 4-bit counter board on the front page. A team project, still in progress.",
+      tags: ["Next.js", "TypeScript", "React", "Three.js", "GSAP", "Sanity"]
     },
     {
       id: "hitthatbeat", name: "hitthatbeat", link: "https://hitthatbeat.vercel.app",
@@ -41,6 +75,18 @@
       tags: ["TypeScript", "Vite", "Vercel"]
     },
     {
+      id: "sayvit", name: "Sayvit", link: "https://github.com/n4kulr/sayvit",
+      image: "images/sayvit-demo.jpg", alt: "Sayvit home feed on an iPhone",
+      album: { title: "You Seem Pretty Sad for a Girl So in Love", artist: "Olivia Rodrigo", spine: "images/spines/you-seem-pretty-sad.jpg" },
+      desc: "A native iOS inbox for everything you save online. Share a link, type a note or just talk, and it gets a title, a summary and a place to live.",
+      built: [
+        "A share extension that saves from any app, even while Sayvit is closed",
+        "Sorting and summaries with Apple's on-device models",
+        "Voice notes with live transcripts"
+      ],
+      tags: ["Swift", "SwiftUI", "SwiftData", "Foundation Models", "iOS"]
+    },
+    {
       id: "linkedout", name: "LinkedOut", link: "https://linkedout-iota.vercel.app/",
       image: "images/linkedout-demo.jpg", alt: "LinkedOut feed of failure posts",
       album: { title: "Die Lit", artist: "Playboi Carti", spine: "images/spines/die-lit.jpg" },
@@ -49,12 +95,33 @@
       tags: ["Node.js", "Express", "PostgreSQL", "JavaScript", "Vercel"]
     },
     {
+      id: "screno", name: "Screno",
+      image: "images/screno-demo.jpg", alt: "Screno home screen on an iPhone",
+      album: { title: "Petal", artist: "Ariana Grande", spine: "images/spines/petal.jpg" },
+      desc: "An iOS screen-time app that makes your phone boring by turning it black and white during focus sessions. Still in progress.",
+      tags: ["Swift", "SwiftUI", "Screen Time API", "Shortcuts", "iOS"]
+    },
+    {
       id: "fotos", name: "fotos", link: "https://manjumedia.vercel.app",
       image: "images/fotos-demo.jpg", alt: "fotos album grid",
       album: { title: "Whole Lotta Red", artist: "Playboi Carti", spine: "images/spines/whole-lotta-red.jpg" },
       desc: "A private photo and video gallery that installs like an app, hidden behind a passcode lock screen.",
       why: "made for my mum. she's not that tech savvy, so instead of downloading every photo she can just open this and see all our family photos in one place.",
       tags: ["JavaScript", "PWA", "Cloudflare Workers", "sharp"]
+    },
+    {
+      id: "bloo", name: "bloo", link: "https://github.com/n4kulr/bloo",
+      image: "images/bloo-demo.jpg", alt: "bloo download window on a Mac",
+      album: { title: "THIS MUSIC MAY CONTAIN HOPE.", artist: "RAYE", spine: "images/spines/this-music-may-contain-hope.jpg" },
+      desc: "A tiny native Mac app for yt-dlp. Paste a link, pick a quality, download.",
+      tags: ["Python", "Cocoa", "yt-dlp", "macOS"]
+    },
+    {
+      id: "cool-finds", name: "Cool finds", link: "https://cool-finds-flame.vercel.app",
+      image: "images/cool-finds-demo.jpg", alt: "Cool finds category grid with dithered artwork",
+      album: { title: "Music, Fashion, Film", artist: "Charli xcx", spine: "images/spines/music-fashion-film.jpg" },
+      desc: "My collection of good things from around the internet: art, UI, motion, type, games and code.",
+      tags: ["JavaScript", "HTML", "CSS", "Python"]
     },
     {
       id: "secure-gate", name: "Secure Gate", year: "2026", course: "DESN2000",
@@ -108,6 +175,12 @@
         "Team effort on the wiring, the mechanical design, and getting the pickup to actually grab"
       ],
       tags: ["Arduino", "C", "Sensors", "Servo Motors"]
+    },
+    {
+      id: "work", name: "AI Automation Engineer",
+      album: { title: "Detour", artist: "Kim Petras", spine: "images/spines/detour.jpg" },
+      desc: "My work at a company. The details are confidential.",
+      tags: []
     },
     {
       id: "about", name: "about me", about: true,
@@ -171,12 +244,14 @@
     info.appendChild(el("p", "cd-kicker", "track " + pad(i + 1) + (cd.course ? " · " + cd.course : "") + (cd.year ? " · " + cd.year : "")));
     info.appendChild(el("h3", "cd-title", cd.name));
 
-    var shot = el("div", "cd-shot" + (cd.svg ? " is-svg" : "") + (cd.portrait ? " is-portrait" : ""));
-    var img = el("img");
-    img.src = cd.image;
-    img.alt = cd.alt;
-    shot.appendChild(img);
-    info.appendChild(shot);
+    if (cd.image) {
+      var shot = el("div", "cd-shot" + (cd.svg ? " is-svg" : "") + (cd.portrait ? " is-portrait" : ""));
+      var img = el("img");
+      img.src = cd.image;
+      img.alt = cd.alt;
+      shot.appendChild(img);
+      info.appendChild(shot);
+    }
 
     info.appendChild(el("p", "cd-desc", cd.desc));
     if (cd.why) {
@@ -214,7 +289,8 @@
 
   var current = -1;
   function centre() {
-    var off = Math.max(0, (shelf.clientWidth - row.scrollWidth) / 2);
+    // the rack squeezes up while a CD is open, so measure it at its closed size (34px CDs, 10px gaps)
+    var off = Math.max(0, (shelf.clientWidth - (CDS.length * 44 - 2)) / 2);
     shelf.style.setProperty("--centre", off + "px");
   }
   function close() {
@@ -242,10 +318,10 @@
       b.tabIndex = on ? 0 : -1;
     });
     render(CDS[i], i);
+    var r = buttons[i].getBoundingClientRect(), rr = row.getBoundingClientRect();
+    if (r.left < rr.left || r.right > rr.right) row.scrollTo({ left: row.scrollLeft + (r.left + r.width / 2) - (rr.left + rr.width / 2), behavior: fromUser ? "smooth" : "auto" });
     if (fromUser) {
       history.replaceState(null, "", "#" + CDS[i].id);
-      var r = buttons[i].getBoundingClientRect(), rr = row.getBoundingClientRect();
-      if (r.left < rr.left || r.right > rr.right) row.scrollTo({ left: row.scrollLeft + (r.left + r.width / 2) - (rr.left + rr.width / 2), behavior: "smooth" });
       // phone: glide down to the project, unless its top is already on screen
       if (!wide.matches) {
         var top = detail.getBoundingClientRect().top;

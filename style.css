@@ -83,7 +83,7 @@ main {
 }
 
 main.projects {
-  max-width: 920px;
+  max-width: 948px;
 }
 
 main.home {
@@ -348,8 +348,8 @@ main.home {
 }
 
 /* PC: rack in the middle until a CD is picked, then it slides left and the project opens beside it */
-@media (min-width: 861px) {
-  main.projects { max-width: 1120px; }
+@media (min-width: 1060px) {
+  main.projects { max-width: 1200px; }
   .shelf {
     display: flex;
     align-items: flex-start;
@@ -363,8 +363,11 @@ main.home {
     top: 24px;
     transform: translateX(var(--centre, 0px));
   }
-  .shelf.is-ready .shelf-row { transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .shelf.is-open .shelf-row { transform: none; }
+  .shelf.is-ready .shelf-row { transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), gap 0.65s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .shelf.is-ready .cd { transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1.2), width 0.65s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  /* squeeze the rack so the project beside it has room */
+  .shelf.is-open .shelf-row { transform: none; gap: 3px; }
+  .shelf.is-open .cd { width: 26px; }
   .cd-detail {
     flex: 1;
     min-width: 0;
