@@ -715,10 +715,12 @@ body:has(main.home) { overflow-x: clip; }
   nav ul { gap: 20px; }
   main { padding: 48px 24px; }
   .contrib { padding: 20px 16px 16px; }
-  .shelf-row { margin: 0 -24px; padding: 22px 24px 6px; justify-content: flex-start; }
+  /* projects: one wider left edge for everything, leaving a clear gutter for the lines */
+  body:has(main.projects) nav, main.projects { padding-left: 40px; }
+  .shelf-row { margin: 0 -24px 0 -40px; padding: 22px 24px 6px 40px; justify-content: flex-start; }
   .cd { width: 26px; }
-  /* room for the lines, and enough height that the rack can always scroll away */
-  .shelf.is-open .cd-detail { margin-left: 22px; min-height: 100vh; min-height: 100svh; scroll-margin-top: 28px; }
+  /* enough height that the rack can always scroll away */
+  .shelf.is-open .cd-detail { min-height: 100vh; min-height: 100svh; scroll-margin-top: 28px; }
   .cd-title { font-size: 1.6rem; }
   main.home { align-items: flex-start; padding-top: 88px; padding-bottom: 0; flex: 0 0 auto; }
   /* the sea grows up to meet the graph instead of leaving a gap */

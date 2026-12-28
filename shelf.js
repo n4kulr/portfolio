@@ -403,7 +403,7 @@
       var on = Math.round(f);
       items.forEach(function (line, i) {
         var near = Math.exp(-(i - f) * (i - f) / 3) * k;
-        line.style.transform = "translate(14px," + ((i + 0.5) * pitch - 1) + "px) scaleX(" + ((i === current ? 1 : 0.55) + 1.4 * near) + ")";
+        line.style.transform = "translate(8px," + ((i + 0.5) * pitch - 1) + "px) scaleX(" + ((i === current ? 0.55 : 0.32) + 1.4 * near) + ")";
         line.style.opacity = i === current || (k > 0.5 && i === on) ? 1 : 0.35;
       });
       if (tip.textContent !== CDS[on].name) tip.textContent = CDS[on].name;
