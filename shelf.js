@@ -409,7 +409,7 @@
     var k = 0, f = 0, raf = 0, last = 0; // k: how far held, f: which line is under the thumb
 
     function layout() {
-      pitch = Math.min(18, window.innerHeight * 0.6 / N);
+      pitch = Math.min(14, window.innerHeight * 0.6 / N);
       top = (window.innerHeight - pitch * N) / 2;
       box.style.top = top + "px";
       box.style.height = pitch * N + "px";
@@ -419,18 +419,24 @@
     function show() {
       if (!held) box.classList.toggle("is-on", current >= 0 && row.getBoundingClientRect().bottom < top);
     }
+    // line length by distance from the thumb: 24, 16, 10, then 8px
+    var LEN = [24, 16, 10, 8];
+    function length(d) {
+      var a = Math.min(3, Math.floor(d)), b = Math.min(3, a + 1);
+      return LEN[a] + (LEN[b] - LEN[a]) * (d - a);
+    }
     function draw() {
       var on = Math.round(f);
       items.forEach(function (line, i) {
-        var near = Math.exp(-(i - f) * (i - f) / 3) * k;
-        line.style.transform = "translate(8px," + ((i + 0.5) * pitch - 1) + "px) scaleX(" + ((i === current ? 0.55 : 0.32) + 1.4 * near) + ")";
+        var rest = i === current ? 13 : 8, len = rest + (Math.max(rest, length(Math.abs(i - f))) - rest) * k;
+        line.style.transform = "translate(8px," + ((i + 0.5) * pitch - 1) + "px) scaleX(" + len / 24 + ")";
         line.style.opacity = i === current || (k > 0.5 && i === on) ? 1 : 0.35;
       });
       if (tipName.textContent !== CDS[on].name) {
         tipName.textContent = CDS[on].name;
         tipShort.textContent = CDS[on].short;
       }
-      tip.style.transform = "translate(" + (64 + 10 * k) + "px," + ((f + 0.5) * pitch) + "px) translateY(-50%)";
+      tip.style.transform = "translate(" + (50 + 10 * k) + "px," + ((f + 0.5) * pitch) + "px) translateY(-50%)";
       tip.style.opacity = k;
     }
     function want() { return Math.max(0, Math.min(N - 1, (finger - top) / pitch - 0.5)); }
