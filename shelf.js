@@ -335,7 +335,7 @@
   }
 
   // ---------- detail ----------
-  function render(cd, i) {
+  function render(cd, i, dragging) {
     detail.textContent = "";
     detail.setAttribute("aria-labelledby", "cd-" + cd.id);
 
@@ -345,11 +345,12 @@
 
     var shot = el("div", "cd-shot" + (cd.portrait ? " is-portrait" : ""));
     var img = el("img");
+    if (dragging) img.decoding = "sync";
     img.src = cd.image;
     img.alt = cd.alt;
     shot.appendChild(img);
     info.appendChild(shot);
-    if (!cd.portrait) halftoneIn(shot, img);
+    if (!cd.portrait && !dragging) halftoneIn(shot, img);
 
     info.appendChild(el("p", "cd-desc", cd.desc));
     if (cd.why) {
@@ -381,6 +382,7 @@
 
     detail.appendChild(info);
     detail.classList.remove("is-open");
+    if (dragging) return; // no entrance animation while flicking through
     void detail.offsetWidth;
     detail.classList.add("is-open");
   }
@@ -389,7 +391,7 @@
 
   // ---------- lines ----------
   // a line per project on the left edge: on PC while a CD is open, elsewhere once the rack has scrolled away.
-  // touch: hold to see names, drag to move between them, let go to open one. mouse: hover for names, click to open
+  // hold and drag to flick through the projects, which open as you pass them. mouse: hovering shows the names
   var lines = (function () {
     var N = CDS.length;
     var box = el("div", "lines"), tip = el("div", "cd-tip");
@@ -402,10 +404,9 @@
     var items = CDS.map(function () { return box.appendChild(el("i")); });
     var tipName = tip.appendChild(el("b")), tipShort = tip.appendChild(el("span"));
     box.appendChild(tip);
-    var blur = shelf.appendChild(el("div", "lines-blur"));
     shelf.appendChild(box);
 
-    var pitch = 16, top = 0, held = false, hover = false, finger = 0, inset = 6, timer = 0;
+    var pitch = 16, top = 0, held = false, hover = false, finger = 0, inset = 6, loaded = false;
     var k = 0, f = 0, raf = 0, last = 0; // k: how far held, f: which line is under the thumb
 
     function layout() {
@@ -458,33 +459,34 @@
       e.preventDefault();
       box.setPointerCapture(e.pointerId);
       held = true;
-      clearTimeout(timer);
-      // a plain mouse click is over before this, so only a hold blurs the page
-      timer = setTimeout(function () { blur.classList.add("is-on"); }, e.pointerType === "mouse" ? 180 : 0);
       finger = e.clientY;
       if (k < 0.01) f = want();
+      if (!loaded) { loaded = true; CDS.forEach(function (cd) { new Image().src = cd.image; }); }
+      detail.setAttribute("aria-busy", "true");
+      select(Math.round(want()), true, true);
       run();
     });
     box.addEventListener("pointermove", function (e) {
       if (e.pointerType === "mouse" && !hover) { hover = true; if (k < 0.01) { finger = e.clientY; f = want(); } }
       if (!(held || hover) || !e.isPrimary) return;
-      var was = Math.round(want());
       finger = e.clientY;
-      if (Math.round(want()) !== was && held && navigator.vibrate) navigator.vibrate(4);
+      var on = Math.round(want());
+      if (held && on !== current) {
+        select(on, true, true, true);
+        if (navigator.vibrate) navigator.vibrate(4);
+      }
       run();
     });
-    function up(open) {
-      return function (e) {
-        if (!held || !e.isPrimary) return;
-        held = false;
-        clearTimeout(timer);
-        blur.classList.remove("is-on");
-        if (open) select(Math.round(want()), true, true);
-        run();
-      };
+    function up(e) {
+      if (!held || !e.isPrimary) return;
+      held = false;
+      detail.removeAttribute("aria-busy");
+      history.replaceState(null, "", "#" + CDS[current].id);
+      show();
+      run();
     }
-    box.addEventListener("pointerup", up(true));
-    box.addEventListener("pointercancel", up(false));
+    box.addEventListener("pointerup", up);
+    box.addEventListener("pointercancel", up);
     box.addEventListener("pointerleave", function () { hover = false; run(); });
     box.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     box.addEventListener("keydown", function (e) {
@@ -523,7 +525,7 @@
     detail.textContent = "";
     history.replaceState(null, "", location.pathname);
   }
-  function select(i, fromUser, fromLines) {
+  function select(i, fromUser, fromLines, dragging) {
     if (i === current) {
       if (fromLines) return;
       if (fromUser && wide.matches) close(); // clicking the open CD again puts it back
@@ -539,11 +541,12 @@
       b.setAttribute("aria-selected", on ? "true" : "false");
       b.tabIndex = on ? 0 : -1;
     });
-    render(CDS[i], i);
+    render(CDS[i], i, dragging);
     var r = buttons[i].getBoundingClientRect(), rr = row.getBoundingClientRect();
-    if (r.left < rr.left || r.right > rr.right) row.scrollTo({ left: row.scrollLeft + (r.left + r.width / 2) - (rr.left + rr.width / 2), behavior: fromUser ? "smooth" : "auto" });
+    if (r.left < rr.left || r.right > rr.right) row.scrollTo({ left: row.scrollLeft + (r.left + r.width / 2) - (rr.left + rr.width / 2), behavior: fromUser && !dragging ? "smooth" : "auto" });
     if (fromUser) {
-      history.replaceState(null, "", "#" + CDS[i].id);
+      // Safari limits how often the address can change, so a drag sets it once, on release
+      if (!dragging) history.replaceState(null, "", "#" + CDS[i].id);
       // phone: glide down to the project, unless its top is already on screen
       if (fromLines) { if (!wide.matches || detail.getBoundingClientRect().top < 0) detail.scrollIntoView({ block: "start" }); }
       else if (!wide.matches) {
